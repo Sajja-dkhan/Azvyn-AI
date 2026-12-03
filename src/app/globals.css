@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+  --color-brand-navy: #0B1426;
+  --color-bg-deep: #070D18;
+  --color-bg-surface: #111F35;
+  --color-bg-elevated: #182943;
+
+  --color-brand-orange: #FF6A00;
+  --color-brand-orange-hover: #E85D00;
+  --color-orange-light: #FF8A3D;
+
+  --color-text-primary: #F5F7FB;
+  --color-text-secondary: #C5CEDB;
+  --color-text-muted: #8D9AAF;
+
+  --color-border: #26364D;
+  --color-bg-light: #F5F7FB;
+  --color-text-dark: #182230;
+  --color-border-light: #E2E8F0;
+
+  --gradient-hero: linear-gradient(120deg, #070D18 0%, #0B1426 55%, #172B48 100%);
+  --gradient-orange: linear-gradient(120deg, #FF6A00 0%, #FF8A3D 100%);
+  --gradient-surface: linear-gradient(135deg, #111F35 0%, #1A2E4B 100%);
+
+  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.18);
+  --glow-orange: 0 0 28px rgba(255, 106, 0, 0.18);
+}
+
+@theme inline {
+  --color-brand-navy: var(--color-brand-navy);
+  --color-bg-deep: var(--color-bg-deep);
+  --color-bg-surface: var(--color-bg-surface);
+  --color-bg-elevated: var(--color-bg-elevated);
+
+  --color-brand-orange: var(--color-brand-orange);
+  --color-brand-orange-hover: var(--color-brand-orange-hover);
+  --color-orange-light: var(--color-orange-light);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+
+  --color-border: var(--color-border);
+  --color-bg-light: var(--color-bg-light);
+  --color-text-dark: var(--color-text-dark);
+  --color-border-light: var(--color-border-light);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg-deep);
+    color: var(--color-text-primary);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-brand-navy);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-brand-orange);
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+}
+
+.bg-gradient-hero {
+  background: var(--gradient-hero);
+}
+
+.bg-gradient-orange {
+  background: var(--gradient-orange);
+}
+
+.bg-gradient-surface {
+  background: var(--gradient-surface);
+}
+
+.text-gradient-orange {
+  background: var(--gradient-orange);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+.glow-orange {
+  box-shadow: var(--glow-orange);
+}
+
+.azvyn-card {
+  background: var(--gradient-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.azvyn-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--color-brand-orange) 40%, transparent);
+  box-shadow: var(--shadow-card), var(--glow-orange);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azvyn-card:hover {
+    transform: none;
+  }
+}
+
+/* Marquee animation for mobile logo strip */
+@keyframes azvyn-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: azvyn-marquee 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
